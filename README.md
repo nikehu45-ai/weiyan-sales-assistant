@@ -105,6 +105,15 @@ flowchart LR
 
 > 微信升级后数据库结构或密钥获取方式可能变化。升级前请先确认本项目 Issues 中的最新兼容情况。
 
+## 下载安装包
+
+| 平台 | 安装包 | 说明 |
+| --- | --- | --- |
+| macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/latest) | 未签名、未公证；首次打开请右键 → 打开 |
+| Windows | — | 暂无可用安装包：Windows 微信读取尚未实现，旧测试包不能读取消息 |
+
+安装包只包含应用本身，不含模型 Key、聊天数据或激活码。Release 页面同时提供 `.sha256` 校验文件。
+
 ## 快速开始
 
 ```bash
