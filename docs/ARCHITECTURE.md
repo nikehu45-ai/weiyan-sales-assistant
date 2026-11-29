@@ -44,7 +44,7 @@
 - 所有业务 IPC 统一经 `protectedHandle` 包装；错误经 `failure()` 转换成公开错误，不泄漏堆栈和本机路径。
 - 生产包会移除 `remote-debugging-*`、`inspect` 等调试开关；`will-navigate` 和 `setWindowOpenHandler` 阻止页面跳转与新窗口。
 - 渲染进程启用 `contextIsolation`、`sandbox`，禁用 `nodeIntegration`。
-- 页面 CSP 在原型 HTML 的 `<head>` 中：`default-src 'self'`，脚本、样式、字体均限制在本地。
+- 页面 CSP 在构建时注入（`scripts/build-ui.mjs`）：默认只允许本地资源，允许原型所需的内联脚本/样式，禁止外部连接、外部字体、框架和对象嵌入。
 
 ## 3. 本地存储
 

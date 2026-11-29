@@ -32,7 +32,7 @@
 | --- | --- |
 | IPC 来源校验（主窗口主 frame + 固定 `file://` URL） | `electron/main.cjs: trusted()` |
 | 渲染进程隔离：`contextIsolation`、`sandbox`、无 Node 集成 | `electron/main.cjs` |
-| CSP：`default-src 'self'`，禁止外部脚本/样式/连接 | `design/微言-品牌配色-离线交互体验.html` |
+| CSP：默认仅允许本地资源，禁止外部连接/字体/框架 | `scripts/build-ui.mjs` 构建时注入 |
 | 禁止页面跳转与新窗口 | `will-navigate`、`setWindowOpenHandler` |
 | 生产包移除调试开关 | `app.commandLine.removeSwitch` |
 | 本地数据与 Key 加密 | Electron `safeStorage`；不可用时拒绝启动 |
