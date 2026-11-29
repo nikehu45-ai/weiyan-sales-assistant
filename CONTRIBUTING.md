@@ -4,10 +4,10 @@
 
 ## 先读这些
 
-- [README](../README.md)：项目定位与边界
-- [docs/ARCHITECTURE.md](ARCHITECTURE.md)：进程、数据流与安全控制
-- [docs/PRIVACY.md](PRIVACY.md)：哪些数据会离开本机
-- [SECURITY.md](../SECURITY.md)：安全问题如何报告
+- [README](README.md)：项目定位与边界
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：进程、数据流与安全控制
+- [docs/PRIVACY.md](docs/PRIVACY.md)：哪些数据会离开本机
+- [SECURITY.md](SECURITY.md)：安全问题如何报告
 
 ## 开发环境
 
