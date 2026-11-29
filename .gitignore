@@ -1,0 +1,29 @@
+node_modules/
+dist/
+release/
+.data/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Local build / release intermediates
+.build/
+.build-tools/
+.secrets/
+release-config*.json
+*.pem
+*.p12
+
+# macOS
+.DS_Store
+
+# Local app data and keys — never commit
+keys.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*

@@ -1,0 +1,64 @@
+/* A compact reply surface, with the full transcript available in the workbench. */
+.client-entry{position:relative}
+.client-entry .client{width:100%;text-align:left}
+.client-entry .client-main{min-width:0}
+.client-entry .client-main p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inline-retry{position:absolute;right:12px;bottom:11px;padding:3px 8px;border:1px solid #f4bb75;border-radius:5px;background:#fff8ed;color:#a85b00;font-size:11px;cursor:pointer}
+.client-entry:has(.inline-retry) .badge{margin-right:48px}
+.detail-card>.messages{background:#f5f7fa}
+.reply-dock{gap:0;padding:12px 16px}
+.reply-dock>.reply{border:0;padding:0;background:transparent;min-height:0}
+.latest-context{font-size:12px;color:#66768f;padding:0 1px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.latest-context strong{color:#263955;font-weight:600}
+.recent-context{display:none}
+.reply-head{border-top:1px solid #e9eef7;padding-top:10px;color:#075de7}
+.reply-head span{font-size:13px;font-weight:700}
+.reply-head button{color:#637799}
+.reply textarea{height:clamp(94px,17vh,170px);min-height:80px;margin:9px 0 10px;padding:13px 14px;background:linear-gradient(135deg,#f2f7ff,#fbfdff 70%);border:1px solid #b9d1fd;border-left:4px solid #1466ed;border-radius:8px;color:#172b4a;font-size:14px;line-height:1.65;cursor:default;resize:none}
+.reply textarea:focus{outline:none;box-shadow:none}
+.reply textarea.is-editing{background:#fff;cursor:text;border-color:#2e76f5;box-shadow:0 0 0 2px #dbeaff}
+.reply .actions{display:flex;align-items:center;gap:8px}
+.reply .actions [data-action=edit]{display:inline-flex;background:#fff;color:#596d8b;border:1px solid #d8e3f2}
+.reply .actions [data-action=generate]{display:inline-flex;background:#fff;color:#315f9f;border:1px solid #d8e3f2;white-space:nowrap}
+.reply .actions [data-action=copy]{min-width:148px;font-weight:700}
+.reply .actions [data-action=mark]{margin-left:auto;border:0;background:none;color:#7b89a0;font-size:11px;padding:4px 2px;box-shadow:none}
+.reply-issue{margin:7px 0 0;padding:6px 9px;background:#fff7e9;border-radius:6px;color:#9a5b05;font-size:11px;line-height:1.5;max-height:48px;overflow:auto}
+.reply-issue.generating,.reply-issue.no_reply{background:#f0f5fc;color:#60718b}
+.reply-issue.failed,.reply-issue.review{background:#fff2ec;color:#a64723}
+.settings .setting{max-width:760px;margin-inline:auto}
+.settings .setting h1{margin-bottom:10px}
+.service-main{max-width:620px;margin-top:14px}.service-main>label{display:block}
+.service-actions{display:flex;gap:8px;align-items:center;margin:14px 0 0}.service-actions button{font-size:12px;padding:8px 14px}
+.model-select-wrap{display:block;position:relative;width:100%}
+.settings .model-select-wrap{width:65%}
+.settings .model-select-wrap select,.wizard-config .model-select-wrap select{width:100%;padding-left:37px}
+.model-vendor-logo{position:absolute;left:11px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;object-fit:contain}
+.model-vendor-logo[hidden]{display:none}
+.toast,body.weiyan-compact .toast{position:fixed;z-index:200;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);max-width:min(420px,calc(100vw - 32px));width:max-content;padding:11px 16px;border-radius:9px;background:#233b60;color:#fff;box-shadow:0 14px 38px #17284438;font-size:12px;line-height:1.5;text-align:center;opacity:1;transition:opacity .3s ease;pointer-events:none}
+.toast.is-fading{opacity:0}
+.toast[hidden]{display:none}
+.model-advanced{margin-top:18px;border-top:1px solid #e7edf5;padding-top:13px}.model-advanced summary{cursor:pointer;color:#315c99;font-weight:600;font-size:12px}.model-advanced[open] summary{margin-bottom:12px}
+.model-advanced>label{display:block;max-width:620px}.model-advanced>.hint{max-width:660px}.model-advanced>.outline{font-size:12px;padding:7px 11px}
+.group-filter{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:12px;color:#61718a}.group-filter select{height:34px;min-width:180px;max-width:360px;flex:1;padding:0 9px;border:1px solid #dce5ef;border-radius:6px;background:#fff;color:#24354d;font-size:12px}.group-filter span{margin-left:auto;white-space:nowrap}.business-customers{min-height:0}.business-more{display:block;margin:10px auto;padding:8px 12px;border:1px solid #cbdcf4;border-radius:6px;background:#fff;color:#075de7;font-size:12px}
+body.weiyan-compact .two{grid-template-columns:clamp(155px,var(--assistant-left,30vw),calc(100% - 240px)) 6px minmax(0,1fr)}
+body.weiyan-compact .detail-card>.messages{display:none}
+body.weiyan-compact .reply-dock{flex:1;padding:8px 10px;min-height:0}
+body.weiyan-compact .reply-dock>.reply{flex:1;min-height:0}
+body.weiyan-compact .latest-context{display:none}
+body.weiyan-compact .recent-context{display:block;flex:none;max-height:45%;overflow:auto;border-bottom:1px solid #e9eef7;margin-bottom:8px;padding:0 1px 6px}
+body.weiyan-compact .recent-heading{font-size:10px;font-weight:700;color:#7485a0;margin-bottom:5px}
+body.weiyan-compact .recent-message{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 7px;background:#f5f7fb;border-radius:6px;font-size:11px;line-height:1.35;min-width:0}
+body.weiyan-compact .recent-message.from-self{background:#ecf8f4}
+body.weiyan-compact .recent-message span{color:#708099;font-size:10px;flex:none;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.weiyan-compact .recent-message p{min-width:0;margin:0;color:#24354e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.weiyan-compact .reply-head{padding-top:0;border:0}
+body.weiyan-compact .reply textarea{flex:1;height:0;min-height:50px;font-size:12px;margin:7px 0;padding:9px 10px}
+body.weiyan-compact .reply .actions [data-action=mark]{display:none}
+body.weiyan-compact .reply .actions [data-action=copy]{flex:1;min-width:0}
+body.weiyan-compact .reply .actions [data-action=edit]{flex:none}
+body.weiyan-compact .reply .actions [data-action=generate]{flex:none;padding-inline:6px}
+body.weiyan-compact .reply-issue{max-height:42px;font-size:10px}
+body.weiyan-compact .inline-retry{right:5px;bottom:7px;font-size:9px;padding:2px 5px}
+body.weiyan-compact .client-entry:has(.inline-retry) .badge{margin-right:35px}
+@media(max-height:650px){.reply textarea{height:80px}}
+@media(max-width:980px){.settings .model-select-wrap{width:100%}}

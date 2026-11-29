@@ -1,0 +1,65 @@
+{
+  "name": "weiyan-sales-assistant",
+  "version": "0.4.0",
+  "private": true,
+  "description": "微言：本地优先的微信销售回复助手，只读本机微信单聊，用你自己的模型 Key 生成可编辑回复",
+  "author": "Weiyan contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/nikehu45-ai/weiyan-sales-assistant",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikehu45-ai/weiyan-sales-assistant.git"
+  },
+  "keywords": [
+    "wechat",
+    "sales",
+    "electron",
+    "local-first",
+    "ai-assistant",
+    "macos",
+    "deepseek"
+  ],
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "start": "npm run build && electron .",
+    "desktop": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "package:mac": "node scripts/package-mac.mjs"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "mammoth": "1.13.0",
+    "pdf-parse": "2.4.5"
+  },
+  "devDependencies": {
+    "electron": "43.5.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "app.weiyan.salesassistant",
+    "productName": "Weiyan",
+    "asar": false,
+    "npmRebuild": false,
+    "mac": {
+      "icon": "assets/app-icon.icns",
+      "category": "public.app-category.business",
+      "extendInfo": {
+        "NSAppDataUsageDescription": "微言仅读取你已开启的本机微信单聊文字，用于在本机同步客户消息并生成回复草稿。"
+      }
+    },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "package.json"
+    ]
+  }
+}

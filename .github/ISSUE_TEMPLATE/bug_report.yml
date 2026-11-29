@@ -1,0 +1,61 @@
+name: Bug report
+description: 报告可复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **不要粘贴真实聊天记录、客户姓名、手机号、API Key、`keys.json` 或数据库文件。**
+        安全问题请按 SECURITY.md 私下报告。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 简要描述现象和影响
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开应用...
+        2. 点击...
+        3. 看到...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS 版本
+      placeholder: 例如 macOS 15.6.1
+    validations:
+      required: true
+  - type: input
+    id: wechat
+    attributes:
+      label: 微信版本
+      placeholder: 例如 4.1.13
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: 微言版本或提交
+      placeholder: 例如 main@abcdef0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 错误提示
+      description: 只粘贴应用显示的公开错误文本，不要附本机路径、堆栈或数据内容
+      render: text
+    validations:
+      required: false

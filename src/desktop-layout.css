@@ -1,0 +1,68 @@
+/* Dense desktop workspace. History scrolls independently of the reply dock. */
+:root{font-size:13px}
+html,body{height:100%;overflow:hidden}
+#app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:54px;min-height:54px;flex:none;padding:0 18px;gap:38px}
+.brand img{width:106px;max-height:40px}
+.tabs{gap:28px}.tabs button{font-size:14px}.tabs button.active:after{height:3px}
+.top-info{gap:8px;font-size:11px;min-width:0}.chip{padding:5px 9px}
+.window-controls{gap:2px;margin-left:8px}.window-controls button{width:28px;height:28px;font-size:19px}
+.window-mode-controls{display:flex;gap:6px;align-items:center;-webkit-app-region:no-drag}
+.window-mode-controls button{font-size:12px;padding:6px 9px;border:1px solid #dce5f1;border-radius:6px;white-space:nowrap;background:#fff;color:#435470}
+.window-mode-controls button:hover,.window-mode-controls button[aria-pressed=true]{background:#eaf2ff;color:#075de7;border-color:#bed5fb}
+.two{height:auto;flex:1;min-height:0;min-width:0;padding:10px;gap:0;grid-template-columns:clamp(235px,var(--assistant-left,25vw),calc(100% - 290px)) 10px minmax(0,1fr)}
+.workspace-splitter{position:relative;min-width:10px;min-height:0;cursor:col-resize;touch-action:none;outline:none;z-index:2}
+.workspace-splitter::before{content:"";position:absolute;top:12px;bottom:12px;left:4px;width:2px;border-radius:2px;background:#b8d0f5;opacity:0;transition:opacity .14s}
+.splitter-grip{position:absolute;top:50%;left:50%;width:22px;height:48px;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #c9daf5;border-radius:12px;background:#fff;color:#4b7fc6;box-shadow:0 3px 12px #2345711f;font-size:20px;line-height:1;opacity:0;pointer-events:none;transition:opacity .14s}
+.workspace-splitter:hover::before,.workspace-splitter:focus-visible::before,.is-resizing-workspace .workspace-splitter::before,.workspace-splitter:hover .splitter-grip,.workspace-splitter:focus-visible .splitter-grip,.is-resizing-workspace .splitter-grip{opacity:1}
+.workspace-splitter:focus-visible .splitter-grip{outline:2px solid #1b69e9;outline-offset:2px}
+.is-resizing-workspace,.is-resizing-workspace *{cursor:col-resize!important;user-select:none!important}
+.card{border-radius:10px;min-width:0}.list-card{overflow:hidden}
+.list-head{padding:16px 16px 8px}.list-head h1{font-size:18px}.list-head h1 span{font-size:12px}.list-head p{margin-top:4px;font-size:11px}.icon-btn{font-size:18px}
+.search{margin:6px 14px 10px}.search input{height:34px;font-size:12px;padding:7px 10px 7px 30px;border-radius:6px}.search:before{left:10px;top:2px;font-size:20px}
+.seg{margin:0 14px 8px;gap:6px}.seg button{padding:7px 4px;font-size:12px;border-radius:6px}
+.client-list{min-height:0;padding:0 7px;overscroll-behavior:contain}.client{padding:11px 9px;gap:9px;margin:3px 0;border-radius:7px}.avatar{width:34px;height:34px;font-size:15px}
+.client-line{gap:6px}.client-line strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.client-line time{font-size:10px;flex:none}.client-main p{font-size:12px;margin:4px 0 6px}
+.badge{font-size:10px;padding:3px 7px;white-space:nowrap}.list-foot{padding:9px 13px;font-size:10px;line-height:1.5;flex:none}
+.detail-card{padding:0;overflow:hidden;display:flex;min-width:0;min-height:0}
+.person{padding:12px 16px;margin:0;border-bottom:1px solid #e8edf4;gap:10px;flex:none;min-width:0}.person>div{min-width:0}.person strong{font-size:15px}.person p{font-size:10px;margin-top:3px}.person>.badge{flex:none}
+.detail-card>.messages{flex:1;min-height:0;overflow:auto;margin:0;border-radius:0;padding:12px 16px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.messages h3{font-size:12px;margin-bottom:8px}.weiyan-chat-row{gap:8px;margin:10px 0}.weiyan-chat-row>.avatar{width:28px;height:28px;min-width:28px;font-size:12px}.weiyan-chat-body{max-width:86%}.weiyan-chat-body small{font-size:10px;margin-bottom:3px}.weiyan-chat-body p{font-size:13px;line-height:1.6;padding:8px 10px;border-radius:7px}
+.reply-dock{position:relative;flex:none;padding:10px 14px;background:#fff;border-top:1px solid #e4ebf3;box-shadow:0 -4px 14px #20395d05;display:flex;flex-direction:column;gap:8px;min-height:0}
+.reply-dock>.alert{margin:0;padding:7px 10px;border-radius:6px;flex:none;max-height:64px;overflow:auto}.alert strong{font-size:12px}.alert p{font-size:11px;line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+.reply-dock>.reply{padding:10px;border-radius:7px;min-height:0;display:flex;flex-direction:column}
+.reply-head{font-size:13px;gap:8px;align-items:center;flex:none}.reply-head button{font-size:11px;white-space:nowrap;padding:2px}
+.reply textarea{min-height:76px;height:clamp(80px,16vh,138px);max-height:none;resize:none;font-size:13px;line-height:1.65;margin:8px 0;padding:8px 10px;border-radius:6px;overflow:auto;flex:none}
+.actions{gap:7px;flex:none}.actions button,.actions button.primary,.primary,.outline{font-size:12px;padding:7px 12px;border-radius:6px;box-shadow:none}.actions [data-action=edit]{display:none}.helper{font-size:10px;margin-top:7px;line-height:1.4;color:#7b8799}
+.reply-dock>.sources{margin:0;padding:0;background:none;flex:none}.sources button{width:auto;font-size:11px;padding:2px;color:#738199}.sources div{position:absolute;z-index:5;bottom:calc(100% - 1px);left:14px;right:14px;max-height:min(210px,45vh);overflow:auto;padding:12px;font-size:12px;line-height:1.7;background:#fff;border:1px solid #d9e5f6;box-shadow:0 5px 24px #10295024;border-radius:8px;overflow-wrap:anywhere}
+.business{flex:1;min-height:0;height:auto;overflow:auto;padding:10px;gap:0;grid-template-columns:clamp(300px,var(--business-left,55%),calc(100% - 350px)) 10px minmax(0,1fr)}
+.weiyan-learning-summary{margin:6px 0 8px;color:#12684e;font-size:11px;font-weight:600}
+.business>.card{padding:18px;min-height:0}.heading .section-title,.document .section-title,.section-title{font-size:18px}.heading p,.document>p{font-size:12px;margin-top:6px}.heading button{height:32px;padding:0 10px;font-size:12px}
+.biz-tools{gap:7px;margin:14px 0}.biz-search{min-width:90px}.biz-search input{height:34px;font-size:12px;padding-left:30px}.biz-search:before{left:10px;top:0;font-size:21px}.biz-filter{height:34px;min-width:70px;font-size:11px;padding:0 8px}
+.control-head,.manage{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 95px;font-size:12px;padding:10px 7px}.manage{min-height:78px}.manage-person{gap:8px;min-width:0}.manage-person>div{min-width:0}.manage-person strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.manage-person p{font-size:11px}.manage .avatar{width:34px;height:34px;font-size:14px}.manage>p{font-size:12px;padding:7px;margin-right:8px;max-height:48px}.manage .switch-col{font-size:11px;gap:6px}.toggle{width:36px;height:21px;padding:3px;flex:none}.toggle:after{width:15px;height:15px}.toggle.on:after{transform:translateX(15px)}
+.upload{min-height:0;padding:20px 12px;margin:14px 0 18px}.upload .symbol{font-size:30px;margin-bottom:10px}.upload span{font-size:13px;margin-top:10px}.upload small{font-size:11px;margin-top:7px}.document h3{font-size:13px;padding:10px;margin-top:12px}.file{padding:10px;min-height:50px}.file strong{font-size:12px}.file p,.file .badge{font-size:11px}.conflict{font-size:12px;padding:10px}.weiyan-knowledge{padding:10px}.weiyan-knowledge h3{font-size:13px}.weiyan-knowledge-row{font-size:12px}
+.settings{flex:1;width:100%;max-width:1060px;min-height:0;overflow:auto;margin:0 auto;padding:20px}.settings .card{padding:20px 24px;margin-bottom:16px}.settings h1{font-size:18px;margin-bottom:14px}.settings label{font-size:12px;margin:12px 0}.settings select,.settings input{padding:8px;margin-top:6px;font-size:13px}.settings .hint{font-size:11px;margin:10px 0 12px}.weiyan-model-extra{gap:9px;margin:12px 0}.weiyan-model-extra label{font-size:12px}.weiyan-model-extra input[type=url],.weiyan-model-extra input:not([type]){padding:8px}
+.wizard{width:min(900px,96vw);height:min(650px,94vh);grid-template-columns:210px minmax(0,1fr)}.wizard-side{padding:24px}.wizard-side .brand img{width:145px}.wizard-side h2{font-size:20px;margin-top:28px}.wizard-side p{font-size:12px}.steps{margin-top:22px}.steps div{padding:10px 0;font-size:12px}.wizard-body{padding:24px 28px;min-width:0}.wizard-label{font-size:12px;margin-bottom:16px}.wizard-body h2{font-size:21px}.wizard-body>p{font-size:12px;margin-bottom:14px}.wizard-config label{font-size:12px;margin:10px 0}.wizard-config input,.wizard-config select{padding:8px}.wizard-foot{padding-top:12px;gap:8px}.wizard-foot .primary{font-size:12px;padding:9px 15px}.scan{padding:11px;gap:8px}.scan button{font-size:11px;padding:7px}.pick-list label{font-size:12px;padding:8px}.wizard-body h3{margin:16px 0 8px}.toast{font-size:12px;padding:10px 14px;bottom:16px;max-width:calc(100vw - 28px);width:max-content;overflow-wrap:anywhere}
+@media(max-width:980px){.topbar{gap:20px;padding:0 14px}.tabs{gap:18px}.top-info .chip{display:none}.business{grid-template-columns:1fr;gap:10px}.business .workspace-splitter{display:none}.business>.card{overflow:visible}.settings select,.settings input{width:100%}}
+@media(max-height:650px){.person{padding:8px 12px}.reply-dock{padding:8px 10px;gap:6px}.reply textarea{height:80px;min-height:66px}.reply-dock>.alert{max-height:48px}.helper{display:none}.list-head{padding-top:12px}.wizard-side h2{margin-top:20px}.wizard-body{padding:18px 24px}}
+/* Floating assistant: the same live state, with only clients and a reply. */
+body.weiyan-compact .topbar{height:42px;min-height:42px;padding:0 10px;gap:10px}
+body.weiyan-compact .brand img{width:78px;max-height:30px}
+body.weiyan-compact .tabs,body.weiyan-compact .chip,body.weiyan-compact .notice{display:none}
+body.weiyan-compact .top-info{gap:4px}.weiyan-compact .window-controls{margin-left:2px}.weiyan-compact .window-controls button{width:23px;height:26px;font-size:17px}.weiyan-compact [data-window=maximize]{display:none}
+body.weiyan-compact .window-mode-controls button{padding:4px 7px;font-size:11px}
+body.weiyan-compact .two{padding:6px;gap:0;grid-template-columns:clamp(155px,var(--assistant-left,29vw),calc(100% - 240px)) 6px minmax(0,1fr)}
+body.weiyan-compact .workspace-splitter{min-width:6px}
+body.weiyan-compact .list-head{padding:10px 10px 6px}.weiyan-compact .list-head h1{font-size:13px}.weiyan-compact .list-head p,.weiyan-compact .list-foot,.weiyan-compact .client-line time{display:none}
+body.weiyan-compact .search{margin:3px 8px 7px}.weiyan-compact .search input{height:29px;font-size:11px;padding-left:26px}.weiyan-compact .search:before{left:8px;font-size:18px}
+body.weiyan-compact .seg{margin:0 8px 5px;gap:4px}.weiyan-compact .seg button{font-size:11px;padding:5px 3px}.weiyan-compact .client-list{padding:0 4px}.weiyan-compact .client{gap:6px;padding:9px 6px}.weiyan-compact .client .avatar{width:27px;height:27px;font-size:12px}.weiyan-compact .client-line strong{font-size:12px}.weiyan-compact .client-main p{font-size:11px;margin:3px 0 5px}.weiyan-compact .badge{font-size:9px;padding:2px 5px}
+body.weiyan-compact .person{padding:10px;gap:7px}.weiyan-compact .person .avatar{width:28px;height:28px;font-size:12px}.weiyan-compact .person strong{font-size:13px}.weiyan-compact .person p{display:none}.weiyan-compact .person .badge{max-width:95px;overflow:hidden;text-overflow:ellipsis}
+body.weiyan-compact .detail-card>.messages{display:none}
+body.weiyan-compact .reply-dock{flex:1;min-height:0;padding:8px;gap:6px;border-top:0;box-shadow:none}
+body.weiyan-compact .reply-dock>.alert{padding:6px 8px;max-height:56px}.weiyan-compact .alert strong{font-size:11px}.weiyan-compact .alert p{font-size:10px;line-height:1.4}
+body.weiyan-compact .reply{flex:1;min-height:0;padding:8px}.weiyan-compact .reply-head{font-size:12px}.weiyan-compact .reply-head button{font-size:10px}
+body.weiyan-compact .reply textarea{flex:1;height:0;min-height:40px;font-size:12px;line-height:1.65;margin:7px 0;padding:7px}
+body.weiyan-compact .actions{gap:5px;flex-wrap:nowrap}.weiyan-compact .actions button,.weiyan-compact .actions button.primary{font-size:11px;padding:7px 8px;flex:1;white-space:nowrap}
+body.weiyan-compact .helper{display:none}.weiyan-compact .sources button{font-size:10px}.weiyan-compact .sources div{left:8px;right:8px;bottom:70px;max-height:calc(100% - 100px);font-size:11px}.weiyan-compact .empty{padding:18px;font-size:12px}
+.toast{bottom:auto;top:64px;left:auto;right:20px;transform:none;max-width:min(420px,calc(100vw - 28px))}
+body.weiyan-compact .toast{top:48px;right:10px;font-size:11px;padding:8px 10px;max-width:calc(100vw - 190px)}
