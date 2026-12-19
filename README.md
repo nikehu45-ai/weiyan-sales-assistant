@@ -110,7 +110,7 @@ flowchart LR
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/latest) | 未签名、未公证；首次打开请右键 → 打开 |
+| macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/v0.4.0/Weiyan-0.4.0-mac-arm64.dmg) | 未签名、未公证；首次打开请右键 → 打开 |
 | Windows x64 | [WechatReader-Windows-x64-0.1.0.zip](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/windows-reader-v0.1.0/WechatReader-Windows-x64-0.1.0.zip) | 微信会话读取工具，自包含 .NET 10 运行时；未签名，首次运行可能被系统策略拦截 |
 
 安装包只包含应用本身，不含模型 Key、聊天数据或激活码。Release 页面同时提供 `.sha256` 校验文件。
