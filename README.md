@@ -69,7 +69,7 @@
 | 不训练模型 | 不上传、不收集、不用于训练。 |
 | 不读取他人数据 | 只适配「你自己已登录的微信」。擅自读取他人设备或账号可能违法。 |
 | 不保证回复正确 | AI 会犯错。价格、优惠、交付和承诺必须由你人工核对。 |
-| 目前只支持 macOS | 本机数据库读取只在 Apple Silicon Mac + 微信 4.1.13 上完成验证，Windows / Intel Mac 未适配。 |
+| 桌面应用目前只发布 macOS | 桌面应用的本机数据库读取只在 Apple Silicon Mac + 微信 4.1.13 上完成验证，Intel Mac 未适配。Windows 侧另有一个独立的微信会话读取工具，见[下载安装包](#下载安装包)。 |
 
 ## 工作原理
 
@@ -109,10 +109,10 @@ flowchart LR
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/latest) | 未签名、未公证；首次打开请右键 → 打开 |
-| Windows | — | 暂无可用安装包：Windows 微信读取尚未实现，旧测试包不能读取消息 |
+| macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/v0.4.0/Weiyan-0.4.0-mac-arm64.dmg) | 完整桌面应用；未签名、未公证；首次打开请右键 → 打开 |
+| Windows x64 | [WechatReader-Windows-x64-0.1.0.zip](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/windows-reader-v0.1.0/WechatReader-Windows-x64-0.1.0.zip) · [.sha256](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/windows-reader-v0.1.0/WechatReader-Windows-x64-0.1.0.sha256) | 独立的微信会话读取工具（[源码](https://github.com/nikehu45-ai/weiyan-sales-assistant/tree/windows/windows-wechat-reader)）：完整解压后运行 `WechatReader.exe`，读取当前微信窗口的可见消息；未签名。完整的微言桌面应用目前仍只发布 macOS |
 
-安装包只包含应用本身，不含模型 Key、聊天数据或激活码。Release 页面同时提供 `.sha256` 校验文件。
+安装包只包含应用本身（Windows 包内附带该读取工具的源码），不含模型 Key、聊天数据或激活码。Release 页面同时提供 `.sha256` 校验文件。
 
 ## 快速开始
 
@@ -191,7 +191,7 @@ npm run desktop   # 启动 Electron
 
 ## 已知限制
 
-- 仅验证 macOS Apple Silicon + 微信 4.1.13；Windows 暂不支持。
+- 桌面应用仅验证 macOS Apple Silicon + 微信 4.1.13；Windows 目前只提供独立的微信会话读取工具，桌面应用尚未接入它，Intel Mac 未适配。
 - 首次取钥依赖临时微信副本和调试器，微信更新后可能失效。
 - 只处理私聊文字；群聊、图片、语音、视频和朋友圈不参与生成。
 - 模型输出质量取决于你提供的资料与模型本身；校验只能拦截部分事实性错误。
