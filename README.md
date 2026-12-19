@@ -14,6 +14,7 @@
   <a href="https://github.com/nikehu45-ai/weiyan-sales-assistant/actions/workflows/test.yml"><img src="https://github.com/nikehu45-ai/weiyan-sales-assistant/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey.svg" alt="Platform: macOS Apple Silicon">
+  <img src="https://img.shields.io/badge/platform-Windows%20x64%20%E8%AF%BB%E5%8F%96%E5%B7%A5%E5%85%B7-lightgrey.svg" alt="Platform: Windows x64 reader">
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A522-339933.svg" alt="Node.js 22+">
 </p>
 
@@ -69,7 +70,7 @@
 | 不训练模型 | 不上传、不收集、不用于训练。 |
 | 不读取他人数据 | 只适配「你自己已登录的微信」。擅自读取他人设备或账号可能违法。 |
 | 不保证回复正确 | AI 会犯错。价格、优惠、交付和承诺必须由你人工核对。 |
-| 目前只支持 macOS | 本机数据库读取只在 Apple Silicon Mac + 微信 4.1.13 上完成验证，Windows / Intel Mac 未适配。 |
+| 桌面端目前只支持 macOS | 本机数据库读取只在 Apple Silicon Mac + 微信 4.1.13 上完成验证；Intel Mac 未适配。Windows 侧已提供独立的微信会话读取工具，但桌面端尚未接入它。 |
 
 ## 工作原理
 
@@ -110,9 +111,31 @@ flowchart LR
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
 | macOS Apple Silicon | [Weiyan-0.4.0-mac-arm64.dmg](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/latest) | 未签名、未公证；首次打开请右键 → 打开 |
-| Windows | — | 暂无可用安装包：Windows 微信读取尚未实现，旧测试包不能读取消息 |
+| Windows x64 | [WechatReader-Windows-x64-0.1.0.zip](https://github.com/nikehu45-ai/weiyan-sales-assistant/releases/download/windows-reader-v0.1.0/WechatReader-Windows-x64-0.1.0.zip) | 微信会话读取工具，自包含 .NET 10 运行时；未签名，首次运行可能被系统策略拦截 |
 
 安装包只包含应用本身，不含模型 Key、聊天数据或激活码。Release 页面同时提供 `.sha256` 校验文件。
+
+> **Windows 那一行是读取工具，不是完整桌面应用。** 完整的微言桌面端目前只发布 macOS 版；Windows 上你可以先用这个工具读取本机微信会话，桌面端的 Windows 接入进度见 [windows 分支](https://github.com/nikehu45-ai/weiyan-sales-assistant/tree/windows)。
+
+## Windows 版本
+
+Windows 侧的内容放在本仓库的 [`windows` 分支](https://github.com/nikehu45-ai/weiyan-sales-assistant/tree/windows)，`main` 分支保持纯 macOS。
+
+**已可用：微信会话读取工具**（`windows-wechat-reader/`，.NET 10 / WinForms / UI Automation）
+
+- 读取当前微信窗口暴露的会话标题与可见消息，已在真实 Windows 微信上验证可读取，记录见 [VALIDATION.md](windows-wechat-reader/VALIDATION.md)。
+- 走 UI Automation，**不解密数据库、不导出全部历史**，不要求管理员权限，不发消息、不调用云端。
+- 下载 `WechatReader-Windows-x64-0.1.0.zip` 后**完整解压**再运行 `WechatReader.exe`，不能只复制 exe；包内自带 .NET 运行时。
+- 读不到消息时打开「控件表 / 适配诊断」重新指定标题与消息区域——这通常是控件结构未适配，不等于微信没有消息。
+
+**进行中：把读取工具接入桌面端。** `electron/main.cjs` 在非 darwin 平台的 `connectFolder` 目前只扫描文件，`wechat-import` 仍使用 macOS reader，所以桌面端在 Windows 上还不能读取真实聊天。缺口、reader adapter 设计建议和现有读取协议见 [docs/Windows移植说明.md](docs/Windows移植说明.md)。
+
+从源码构建读取工具（需 .NET 10 SDK）：
+
+```powershell
+npm run reader:test    # 运行控件树单元测试
+npm run reader:build   # 发布自包含 win-x64 到 windows-wechat-reader/out/win-x64
+```
 
 ## 快速开始
 
@@ -172,7 +195,8 @@ weiyan-sales-assistant/
 │   ├── sales-intelligence.mjs
 │   ├── wechat-native.mjs
 │   └── native/            # Python 只读读取器 + SQLCipher + zstandard
-├── scripts/               # 构建与打包
+├── scripts/               # 构建与打包（含 prepare-windows.mjs）
+├── windows-wechat-reader/ # Windows 微信读取工具（.NET 10 / UI Automation）
 ├── tests/                 # Node 测试（51 项）
 └── docs/                  # 架构、隐私、FAQ、截图
 ```
@@ -191,7 +215,7 @@ npm run desktop   # 启动 Electron
 
 ## 已知限制
 
-- 仅验证 macOS Apple Silicon + 微信 4.1.13；Windows 暂不支持。
+- 桌面端仅验证 macOS Apple Silicon + 微信 4.1.13。Windows 侧的微信读取工具已在实机验证可读取消息，但桌面端尚未接入，Windows 上还不能在微言界面里直接读取聊天。
 - 首次取钥依赖临时微信副本和调试器，微信更新后可能失效。
 - 只处理私聊文字；群聊、图片、语音、视频和朋友圈不参与生成。
 - 模型输出质量取决于你提供的资料与模型本身；校验只能拦截部分事实性错误。
